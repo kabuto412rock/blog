@@ -9,7 +9,7 @@
       <url>https://zongjia.me/%3Clink%20or%20path%20of%20image%20for%20opengraph,%20twitter-cards%3E</url>
       <link>https://zongjia.me/%3Clink%20or%20path%20of%20image%20for%20opengraph,%20twitter-cards%3E</link>
     </image>
-    <generator>Hugo -- 0.164.0</generator>
+    <generator>Hugo -- 0.172.4</generator>
     <language>en</language>
     <lastBuildDate>Mon, 09 Oct 2023 07:24:04 +0000</lastBuildDate>
     <atom:link href="https://zongjia.me/tags/challenge/index.xml" rel="self" type="application/rss+xml" />
@@ -51,7 +51,8 @@
 &lt;/ol&gt;
 &lt;h3 id=&#34;第2步-將cloudflare-api-token設置於github-repo&#34;&gt;第2步 將Cloudflare API Token設置於Github Repo&lt;/h3&gt;
 &lt;blockquote&gt;
-&lt;p&gt;此處Github儲存庫是&lt;a href=&#34;https://github.com/kabuto412rock/ithelp-pokergame&#34;&gt;kabuto412rock/ithelp-pokergame&lt;/a&gt;&lt;/p&gt;</description>
+&lt;p&gt;此處Github儲存庫是&lt;a href=&#34;https://github.com/kabuto412rock/ithelp-pokergame&#34;&gt;kabuto412rock/ithelp-pokergame&lt;/a&gt;&lt;/p&gt;
+&lt;/blockquote&gt;</description>
     </item>
     <item>
       <title>Day29 簡單評估是否還有活路</title>
@@ -305,7 +306,8 @@
 &lt;li&gt;連點自動拖曳&lt;code&gt;clickAutoMove&lt;/code&gt;只要成功移動，最後也會執行&lt;/li&gt;
 &lt;/ul&gt;
 &lt;blockquote&gt;
-&lt;p&gt;發牌區&lt;code&gt;&amp;lt;DealerArea /&amp;gt;&lt;/code&gt;點擊開牌也會執行&lt;code&gt;pushStateToHistory();&lt;/code&gt;，因為發牌索引&lt;code&gt;dealer.index&lt;/code&gt;產生變化&lt;/p&gt;</description>
+&lt;p&gt;發牌區&lt;code&gt;&amp;lt;DealerArea /&amp;gt;&lt;/code&gt;點擊開牌也會執行&lt;code&gt;pushStateToHistory();&lt;/code&gt;，因為發牌索引&lt;code&gt;dealer.index&lt;/code&gt;產生變化&lt;/p&gt;
+&lt;/blockquote&gt;</description>
     </item>
     <item>
       <title>Day25 紙牌接龍-結算畫面採用Modal和修正移牌優先權</title>
@@ -751,7 +753,42 @@
 &lt;li&gt;移入結算牌堆則會需要調整&lt;code&gt;發牌區&lt;/code&gt;和&lt;code&gt;7牌堆&lt;/code&gt;的移動，一樣是調整&lt;code&gt;changeOption.value&lt;/code&gt;的程式碼要加15分。&lt;/li&gt;
 &lt;/ul&gt;
 &lt;blockquote&gt;
-&lt;p&gt;因為第1點的規則(10分)，如果直接從發牌區拖曳至結算牌堆會加25分(15+10)&lt;/p&gt;</description>
+&lt;p&gt;因為第1點的規則(10分)，如果直接從發牌區拖曳至結算牌堆會加25分(15+10)&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; style=&#34;color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;&#34;&gt;&lt;code class=&#34;language-js&#34; data-lang=&#34;js&#34;&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#75715e&#34;&gt;/** 發牌區移動 */&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#66d9ef&#34;&gt;function&lt;/span&gt; &lt;span style=&#34;color:#a6e22e&#34;&gt;dealerMove&lt;/span&gt;(&lt;span style=&#34;color:#a6e22e&#34;&gt;evt&lt;/span&gt;) {
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;    &lt;span style=&#34;color:#75715e&#34;&gt;// 如果目標是結算盤堆，則套用結算盤堆的規則
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;    &lt;span style=&#34;color:#66d9ef&#34;&gt;const&lt;/span&gt; &lt;span style=&#34;color:#a6e22e&#34;&gt;isToFinishedArea&lt;/span&gt; &lt;span style=&#34;color:#f92672&#34;&gt;=&lt;/span&gt; &lt;span style=&#34;color:#a6e22e&#34;&gt;FOUR_SUITS&lt;/span&gt;.&lt;span style=&#34;color:#a6e22e&#34;&gt;includes&lt;/span&gt;(&lt;span style=&#34;color:#a6e22e&#34;&gt;to&lt;/span&gt;);
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;    &lt;span style=&#34;color:#75715e&#34;&gt;// 略
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;    &lt;span style=&#34;color:#66d9ef&#34;&gt;if&lt;/span&gt; (&lt;span style=&#34;color:#a6e22e&#34;&gt;result&lt;/span&gt;) {
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;        &lt;span style=&#34;color:#a6e22e&#34;&gt;changeOption&lt;/span&gt;.&lt;span style=&#34;color:#a6e22e&#34;&gt;value&lt;/span&gt; &lt;span style=&#34;color:#f92672&#34;&gt;=&lt;/span&gt; () =&amp;gt; {
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;            &lt;span style=&#34;color:#a6e22e&#34;&gt;cardStacks&lt;/span&gt;.&lt;span style=&#34;color:#a6e22e&#34;&gt;dealerStacks&lt;/span&gt; &lt;span style=&#34;color:#f92672&#34;&gt;=&lt;/span&gt; &lt;span style=&#34;color:#a6e22e&#34;&gt;cardStacks&lt;/span&gt;.&lt;span style=&#34;color:#a6e22e&#34;&gt;dealerStacks&lt;/span&gt;.&lt;span style=&#34;color:#a6e22e&#34;&gt;filter&lt;/span&gt;(&lt;span style=&#34;color:#a6e22e&#34;&gt;card&lt;/span&gt; =&amp;gt; &lt;span style=&#34;color:#a6e22e&#34;&gt;card&lt;/span&gt;.&lt;span style=&#34;color:#a6e22e&#34;&gt;value&lt;/span&gt; &lt;span style=&#34;color:#f92672&#34;&gt;!==&lt;/span&gt; &lt;span style=&#34;color:#a6e22e&#34;&gt;dealerCard&lt;/span&gt;.&lt;span style=&#34;color:#a6e22e&#34;&gt;value&lt;/span&gt;);
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;            &lt;span style=&#34;color:#a6e22e&#34;&gt;gameScore&lt;/span&gt;.&lt;span style=&#34;color:#a6e22e&#34;&gt;value&lt;/span&gt; &lt;span style=&#34;color:#f92672&#34;&gt;+=&lt;/span&gt; &lt;span style=&#34;color:#ae81ff&#34;&gt;10&lt;/span&gt; &lt;span style=&#34;color:#f92672&#34;&gt;+&lt;/span&gt; (&lt;span style=&#34;color:#a6e22e&#34;&gt;isToFinishedArea&lt;/span&gt; &lt;span style=&#34;color:#f92672&#34;&gt;?&lt;/span&gt; &lt;span style=&#34;color:#ae81ff&#34;&gt;15&lt;/span&gt; &lt;span style=&#34;color:#f92672&#34;&gt;:&lt;/span&gt; &lt;span style=&#34;color:#ae81ff&#34;&gt;0&lt;/span&gt;);
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;            &lt;span style=&#34;color:#a6e22e&#34;&gt;changeOption&lt;/span&gt;.&lt;span style=&#34;color:#a6e22e&#34;&gt;value&lt;/span&gt; &lt;span style=&#34;color:#f92672&#34;&gt;=&lt;/span&gt; &lt;span style=&#34;color:#66d9ef&#34;&gt;null&lt;/span&gt;;
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;        };
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;    }
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;    &lt;span style=&#34;color:#66d9ef&#34;&gt;return&lt;/span&gt; &lt;span style=&#34;color:#a6e22e&#34;&gt;result&lt;/span&gt;;
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;}
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt; &lt;span style=&#34;color:#75715e&#34;&gt;/** 7牌堆移動 */&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt; &lt;span style=&#34;color:#66d9ef&#34;&gt;function&lt;/span&gt; &lt;span style=&#34;color:#a6e22e&#34;&gt;limitLocalMove&lt;/span&gt;(&lt;span style=&#34;color:#a6e22e&#34;&gt;evt&lt;/span&gt;) {
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;     &lt;span style=&#34;color:#66d9ef&#34;&gt;const&lt;/span&gt; &lt;span style=&#34;color:#a6e22e&#34;&gt;isToFinishedArea&lt;/span&gt; &lt;span style=&#34;color:#f92672&#34;&gt;=&lt;/span&gt; &lt;span style=&#34;color:#a6e22e&#34;&gt;FOUR_SUITS&lt;/span&gt;.&lt;span style=&#34;color:#a6e22e&#34;&gt;includes&lt;/span&gt;(&lt;span style=&#34;color:#a6e22e&#34;&gt;to&lt;/span&gt;);
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;     &lt;span style=&#34;color:#75715e&#34;&gt;// 略
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;     &lt;span style=&#34;color:#66d9ef&#34;&gt;if&lt;/span&gt; (&lt;span style=&#34;color:#a6e22e&#34;&gt;result&lt;/span&gt;) {
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;         &lt;span style=&#34;color:#75715e&#34;&gt;// 略
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;         &lt;span style=&#34;color:#a6e22e&#34;&gt;changeOption&lt;/span&gt;.&lt;span style=&#34;color:#a6e22e&#34;&gt;value&lt;/span&gt; &lt;span style=&#34;color:#f92672&#34;&gt;=&lt;/span&gt; () =&amp;gt; {
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;             &lt;span style=&#34;color:#a6e22e&#34;&gt;cardStacks&lt;/span&gt;[&lt;span style=&#34;color:#a6e22e&#34;&gt;from&lt;/span&gt;] &lt;span style=&#34;color:#f92672&#34;&gt;=&lt;/span&gt; &lt;span style=&#34;color:#a6e22e&#34;&gt;newFromCards&lt;/span&gt;;
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;             &lt;span style=&#34;color:#a6e22e&#34;&gt;cardStacks&lt;/span&gt;[&lt;span style=&#34;color:#a6e22e&#34;&gt;to&lt;/span&gt;] &lt;span style=&#34;color:#f92672&#34;&gt;=&lt;/span&gt; &lt;span style=&#34;color:#a6e22e&#34;&gt;newToCards&lt;/span&gt;;
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;             &lt;span style=&#34;color:#66d9ef&#34;&gt;if&lt;/span&gt; (&lt;span style=&#34;color:#a6e22e&#34;&gt;isToFinishedArea&lt;/span&gt;) {
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;                 &lt;span style=&#34;color:#a6e22e&#34;&gt;gameScore&lt;/span&gt;.&lt;span style=&#34;color:#a6e22e&#34;&gt;value&lt;/span&gt; &lt;span style=&#34;color:#f92672&#34;&gt;+=&lt;/span&gt; &lt;span style=&#34;color:#ae81ff&#34;&gt;15&lt;/span&gt;;
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;             }
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;             &lt;span style=&#34;color:#a6e22e&#34;&gt;changeOption&lt;/span&gt;.&lt;span style=&#34;color:#a6e22e&#34;&gt;value&lt;/span&gt; &lt;span style=&#34;color:#f92672&#34;&gt;=&lt;/span&gt; &lt;span style=&#34;color:#66d9ef&#34;&gt;null&lt;/span&gt;;
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;         };
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;     }
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;     &lt;span style=&#34;color:#75715e&#34;&gt;// 仍使用原生的拖曳效果
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;     &lt;span style=&#34;color:#66d9ef&#34;&gt;return&lt;/span&gt; &lt;span style=&#34;color:#a6e22e&#34;&gt;result&lt;/span&gt;;
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt; }
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;/li&gt;
+&lt;/ol&gt;</description>
     </item>
     <item>
       <title>Day20 實作結算牌堆元件(四) 實作移入7牌堆的拖曳&amp;遊戲重置</title>
@@ -1006,7 +1043,7 @@
 &lt;h2 id=&#34;實作將dealerarea卡牌移入牌堆&#34;&gt;實作將&lt;code&gt;&amp;lt;DealerArea&amp;gt;&lt;/code&gt;卡牌移入牌堆&lt;/h2&gt;
 &lt;p&gt;這邊在&lt;code&gt;DragDemo.vue&lt;/code&gt;中設定提供給發牌區&lt;code&gt;&amp;lt;DealerArea&amp;gt;&lt;/code&gt;判斷用的:move函數，因為這個函數不像函數&lt;code&gt;limitLocalMove&lt;/code&gt;函數是同時給7個牌堆各自使用，所以可以看到沒有特別提到&lt;code&gt;from&lt;/code&gt;的部分，因為不用特別想就可以知道一定是來自(&lt;code&gt;from&lt;/code&gt;)發牌區。&lt;/p&gt;
 &lt;blockquote&gt;
-&lt;p&gt;如果不清楚&lt;code&gt;limitLocalMove&lt;/code&gt;是做什麼的，這部分從 &lt;a href=&#34;#day-10-%E6%8B%96%E6%9B%B3%E7%B4%99%E7%89%8C%E7%9A%84%E6%95%88%E6%9E%9C%E4%BA%8C%E9%99%90%E5%88%B6%E5%85%A7%E9%83%A8%E6%8B%96%E6%9B%B3postsit-day10&#34;&gt;第10天&lt;/a&gt;~&lt;a href=&#34;#day-12-%E5%AF%A6%E4%BD%9C%E6%8B%96%E6%9B%B3%E5%8D%A1%E7%89%8C%E5%8F%AA%E8%83%BD%E7%BD%AE%E6%94%BE%E5%88%B0%E7%9B%AE%E6%A8%99%E7%89%8C%E5%A0%86%E7%9A%84%E7%89%8C%E5%B0%BE%E8%93%8B%E7%89%8C%E7%84%A1%E6%B3%95%E6%8B%96%E6%9B%B3postsit-day12&#34;&gt;第12天&lt;/a&gt; 的文章都有提到，主要是對應&lt;code&gt;&amp;lt;draggable&amp;gt;&lt;/code&gt;元件的&lt;code&gt;:move&lt;/code&gt;函數判斷使否可拖曳成功。&lt;/p&gt;
+&lt;p&gt;如果不清楚&lt;code&gt;limitLocalMove&lt;/code&gt;是做什麼的，這部分從 &lt;a href=&#34;https://zongjia.me/posts/it-day16/#day-10-%E6%8B%96%E6%9B%B3%E7%B4%99%E7%89%8C%E7%9A%84%E6%95%88%E6%9E%9C%E4%BA%8C%E9%99%90%E5%88%B6%E5%85%A7%E9%83%A8%E6%8B%96%E6%9B%B3postsit-day10&#34;&gt;第10天&lt;/a&gt;~&lt;a href=&#34;https://zongjia.me/posts/it-day16/#day-12-%E5%AF%A6%E4%BD%9C%E6%8B%96%E6%9B%B3%E5%8D%A1%E7%89%8C%E5%8F%AA%E8%83%BD%E7%BD%AE%E6%94%BE%E5%88%B0%E7%9B%AE%E6%A8%99%E7%89%8C%E5%A0%86%E7%9A%84%E7%89%8C%E5%B0%BE%E8%93%8B%E7%89%8C%E7%84%A1%E6%B3%95%E6%8B%96%E6%9B%B3postsit-day12&#34;&gt;第12天&lt;/a&gt; 的文章都有提到，主要是對應&lt;code&gt;&amp;lt;draggable&amp;gt;&lt;/code&gt;元件的&lt;code&gt;:move&lt;/code&gt;函數判斷使否可拖曳成功。&lt;/p&gt;
 &lt;/blockquote&gt;
 &lt;p&gt;檢查疊牌遊戲規則的部分就由函數&lt;code&gt;checkNextOk&lt;/code&gt;判斷，幾天前寫好的函數重新複用了👍
 這邊只要&lt;code&gt;result&lt;/code&gt;回傳&lt;code&gt;true&lt;/code&gt;就會讓卡牌移動自動產生變化。&lt;/p&gt;
@@ -1044,7 +1081,7 @@
 &lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;    &lt;span style=&#34;color:#66d9ef&#34;&gt;return&lt;/span&gt; &lt;span style=&#34;color:#a6e22e&#34;&gt;result&lt;/span&gt;;
 &lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;}
 &lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;blockquote&gt;
-&lt;p&gt;&lt;code&gt;changeOption&lt;/code&gt;的使用在&lt;a href=&#34;#day-11-%E6%8B%96%E6%9B%B3%E7%B4%99%E7%89%8C%E7%9A%84%E6%95%88%E6%9E%9C%E4%B8%89%E5%A6%82%E4%BD%95%E4%B8%80%E6%AC%A1%E6%8B%96%E6%9B%B3%E5%A4%9A%E5%BC%B5%E5%8D%A1%E7%89%8Cpostsit-day11%E5%AF%A6%E4%BD%9C%E9%82%8F%E8%BC%AF&#34;&gt;第11天&lt;/a&gt;有提到的。&lt;/p&gt;
+&lt;p&gt;&lt;code&gt;changeOption&lt;/code&gt;的使用在&lt;a href=&#34;https://zongjia.me/posts/it-day16/#day-11-%E6%8B%96%E6%9B%B3%E7%B4%99%E7%89%8C%E7%9A%84%E6%95%88%E6%9E%9C%E4%B8%89%E5%A6%82%E4%BD%95%E4%B8%80%E6%AC%A1%E6%8B%96%E6%9B%B3%E5%A4%9A%E5%BC%B5%E5%8D%A1%E7%89%8Cpostsit-day11%E5%AF%A6%E4%BD%9C%E9%82%8F%E8%BC%AF&#34;&gt;第11天&lt;/a&gt;有提到的。&lt;/p&gt;
 &lt;/blockquote&gt;
 &lt;h2 id=&#34;小結&#34;&gt;小結&lt;/h2&gt;
 &lt;p&gt;今天主要就是完成單方面的拖曳和修Bug，本來還想說要如何防止其他卡堆的牌移入&lt;code&gt;&amp;lt;DealerArea&amp;gt;&lt;/code&gt;的牌堆中，
@@ -1436,7 +1473,8 @@
 &lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;    &lt;span style=&#34;color:#a6e22e&#34;&gt;isOpen&lt;/span&gt;&lt;span style=&#34;color:#f92672&#34;&gt;:&lt;/span&gt; &lt;span style=&#34;color:#66d9ef&#34;&gt;boolean&lt;/span&gt; &lt;span style=&#34;color:#75715e&#34;&gt;// 開牌狀態，Ex: false 對應 蓋牌樣式
 &lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;}
 &lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;blockquote&gt;
-&lt;p&gt;嘗試過不添加&lt;code&gt;itemKey&lt;/code&gt;仍可拖曳且參考的陣列有更新，但會發生UI不會刷新的窘境🤣&lt;/p&gt;</description>
+&lt;p&gt;嘗試過不添加&lt;code&gt;itemKey&lt;/code&gt;仍可拖曳且參考的陣列有更新，但會發生UI不會刷新的窘境🤣&lt;/p&gt;
+&lt;/blockquote&gt;</description>
     </item>
     <item>
       <title>Day 08 牌堆的卡牌移動動畫</title>
@@ -1666,7 +1704,8 @@ Vue3會自動找到template中使用&lt;code&gt;ref=&amp;quot;cardBox&amp;quot;&
 &lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;  &amp;lt;&lt;span style=&#34;color:#f92672&#34;&gt;RouterView&lt;/span&gt; /&amp;gt;
 &lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&amp;lt;/&lt;span style=&#34;color:#f92672&#34;&gt;template&lt;/span&gt;&amp;gt;
 &lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;blockquote&gt;
-&lt;p&gt;如果需要當前路由對應到對應連結時自動套用特定class的話，不一定要在每個&lt;code&gt;&amp;lt;RouterLink&amp;gt;&lt;/code&gt;寫&lt;code&gt;:class=&amp;quot;&amp;quot;&lt;/code&gt;去做判斷，只需要在&lt;code&gt;&amp;lt;style&amp;gt;...&amp;lt;/style&amp;gt;&lt;/code&gt;中定義class &lt;code&gt;.router-link-active&lt;/code&gt;即可&lt;/p&gt;</description>
+&lt;p&gt;如果需要當前路由對應到對應連結時自動套用特定class的話，不一定要在每個&lt;code&gt;&amp;lt;RouterLink&amp;gt;&lt;/code&gt;寫&lt;code&gt;:class=&amp;quot;&amp;quot;&lt;/code&gt;去做判斷，只需要在&lt;code&gt;&amp;lt;style&amp;gt;...&amp;lt;/style&amp;gt;&lt;/code&gt;中定義class &lt;code&gt;.router-link-active&lt;/code&gt;即可&lt;/p&gt;
+&lt;/blockquote&gt;</description>
     </item>
     <item>
       <title>Day 04 調整翻牌效果&amp;實作洗牌&amp;外加撲克牌連連看</title>
@@ -1784,7 +1823,10 @@ Vue3會自動找到template中使用&lt;code&gt;ref=&amp;quot;cardBox&amp;quot;&
 &lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;}
 &lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;blockquote&gt;
 &lt;p&gt;今天也有犯一點蠢，發現開牌的狀態一直傳不下去，但toggleFlip函數又有拿到對應的數字和改變的狀態，&lt;br&gt;
-原來是GameBoard.vue中寫的 &lt;code&gt;&amp;lt;Card /&amp;gt;&lt;/code&gt; 元件沒寫屬性 &lt;code&gt;:isOpen&lt;/code&gt; 導致程式沒報錯，但有執行異常的情況&amp;hellip;&lt;/p&gt;</description>
+原來是GameBoard.vue中寫的 &lt;code&gt;&amp;lt;Card /&amp;gt;&lt;/code&gt; 元件沒寫屬性 &lt;code&gt;:isOpen&lt;/code&gt; 導致程式沒報錯，但有執行異常的情況&amp;hellip;&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;/li&gt;
+&lt;/ol&gt;</description>
     </item>
     <item>
       <title>Day 02 調整css調整桌面&amp;產生52張紙牌</title>
