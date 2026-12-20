@@ -11,8 +11,15 @@
     </image>
     <generator>Hugo -- 0.172.4</generator>
     <language>en</language>
-    <lastBuildDate>Sat, 08 Aug 2026 11:26:30 +0000</lastBuildDate>
+    <lastBuildDate>Sun, 20 Dec 2026 02:53:54 +0000</lastBuildDate>
     <atom:link href="https://zongjia.me/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>我寫了一個 VS Code Extension，讓 Dev Container 共用 Codex 登入，也能直接用 SSH 連線</title>
+      <link>https://zongjia.me/posts/dev-container-remote/</link>
+      <pubDate>Sun, 20 Dec 2026 02:53:54 +0000</pubDate>
+      <guid>https://zongjia.me/posts/dev-container-remote/</guid>
+      <description>上次解決了重複登入，換個專案卻還是得改三個檔案。這次我把設定做成 Dev Container Remote，用兩個專案示範怎麼從桌面 App 連進容器。</description>
+    </item>
     <item>
       <title>在 Dev Container 裡共用 Codex CLI</title>
       <link>https://zongjia.me/posts/container-share-codex/</link>

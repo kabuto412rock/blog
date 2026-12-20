@@ -11,20 +11,41 @@
     </image>
     <generator>Hugo -- 0.172.4</generator>
     <language>en</language>
-    <lastBuildDate>Sat, 08 Aug 2026 11:26:30 +0000</lastBuildDate>
+    <lastBuildDate>Sun, 20 Dec 2026 02:53:54 +0000</lastBuildDate>
     <atom:link href="https://zongjia.me/tags/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Claude Code</title>
+      <link>https://zongjia.me/tags/claude-code/</link>
+      <pubDate>Sun, 20 Dec 2026 02:53:54 +0000</pubDate>
+      <guid>https://zongjia.me/tags/claude-code/</guid>
+      <description></description>
+    </item>
     <item>
       <title>Codex</title>
       <link>https://zongjia.me/tags/codex/</link>
-      <pubDate>Sat, 08 Aug 2026 11:26:30 +0000</pubDate>
+      <pubDate>Sun, 20 Dec 2026 02:53:54 +0000</pubDate>
       <guid>https://zongjia.me/tags/codex/</guid>
       <description></description>
     </item>
     <item>
       <title>Dev Container</title>
       <link>https://zongjia.me/tags/dev-container/</link>
-      <pubDate>Sat, 08 Aug 2026 11:26:30 +0000</pubDate>
+      <pubDate>Sun, 20 Dec 2026 02:53:54 +0000</pubDate>
       <guid>https://zongjia.me/tags/dev-container/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Ssh</title>
+      <link>https://zongjia.me/tags/ssh/</link>
+      <pubDate>Sun, 20 Dec 2026 02:53:54 +0000</pubDate>
+      <guid>https://zongjia.me/tags/ssh/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Vs Code</title>
+      <link>https://zongjia.me/tags/vs-code/</link>
+      <pubDate>Sun, 20 Dec 2026 02:53:54 +0000</pubDate>
+      <guid>https://zongjia.me/tags/vs-code/</guid>
       <description></description>
     </item>
     <item>
