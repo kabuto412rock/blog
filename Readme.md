@@ -14,6 +14,7 @@ DevContainer 會自動：
 - 安裝最新版本的 Hugo Extended (v0.151.0)
 - 設定正確的檔案權限
 - 配置開發環境
+- 安裝 Codex 與 Claude Code（登入資料存在共用的 Docker volume，重建容器後仍保留）
 
 ```bash
 # 在 DevContainer 中的常用指令

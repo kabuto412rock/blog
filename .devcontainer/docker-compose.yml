@@ -5,9 +5,12 @@ services:
       dockerfile: .devcontainer/Dockerfile
     volumes:
       - ..:/workspaces/blog:cached
-      - codex-home:/home/vscode/.codex
     command: sleep infinity
 
+# Codex / Claude Code 的登入資料（codex-remote Feature 掛載），各專案共用。
+# 使用固定名稱且不設 external，volume 不存在時 Compose 會自動建立。
 volumes:
-  codex-home:
-    external: true
+  codex-data:
+    name: codex-data
+  claude-data:
+    name: claude-data

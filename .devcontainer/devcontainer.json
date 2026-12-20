@@ -3,11 +3,12 @@
     "dockerComposeFile": "docker-compose.yml",
     "service": "app",
     "workspaceFolder": "/workspaces/blog",
+    "remoteUser": "vscode",
     // 容器啟動後的初始化命令
     "postCreateCommand": [
         "bash",
         "-c",
-        "sudo apt-get update && sudo apt-get install -y wget && wget -q https://github.com/gohugoio/hugo/releases/download/v0.151.0/hugo_extended_0.151.0_linux-amd64.deb && sudo dpkg -i hugo_extended_0.151.0_linux-amd64.deb && rm hugo_extended_0.151.0_linux-amd64.deb && git config --global --add safe.directory /workspaces/blog && sudo chown -R vscode:vscode /workspaces/blog && git submodule update --init --recursive && hugo version && (test -x \"$HOME/.codex/bin/codex\" || curl -fsSL https://chatgpt.com/codex/install.sh | env CODEX_INSTALL_DIR=\"$HOME/.codex/bin\" CODEX_NON_INTERACTIVE=true sh)"
+        "sudo apt-get update && sudo apt-get install -y wget && wget -q https://github.com/gohugoio/hugo/releases/download/v0.151.0/hugo_extended_0.151.0_linux-amd64.deb && sudo dpkg -i hugo_extended_0.151.0_linux-amd64.deb && rm hugo_extended_0.151.0_linux-amd64.deb && git config --global --add safe.directory /workspaces/blog && sudo chown -R vscode:vscode /workspaces/blog && git submodule update --init --recursive && hugo version"
     ],
     // VS Code 設定
     "customizations": {
@@ -35,6 +36,11 @@
     },
     // 容器特性
     "features": {
-        "ghcr.io/devcontainers/features/git:1": {}
+        "ghcr.io/devcontainers/features/git:1": {},
+        // 安裝 Codex 與 Claude Code，並提供 SSH 連線（blog-devcontainer）
+        "ghcr.io/kabuto412rock/devcontainer-remote-features/codex-remote:0": {
+            "installCodex": true,
+            "installClaudeCode": true
+        }
     }
 }
